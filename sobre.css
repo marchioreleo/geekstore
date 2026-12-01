@@ -1,0 +1,164 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+font-family: 'Pixeled', monospace;
+background-color: #0B0E17;
+color: #E2E8F0;
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+}
+
+
+header {
+background-image: url("dd778c4c4f1968ac198b490a0ef8dbe4.gif");
+color: #00F5D4;
+padding: 20px 8%;
+border-bottom: 4px solid #00F5D4;
+box-shadow: 0 4px 20px rgba(0, 245, 212, 0.25);
+display: flex;
+flex-direction: column;
+justify-content: center;
+}
+
+header h1 {
+margin-bottom: 4px;
+font-weight: 700;
+font-size: 24px;
+text-shadow: 2px 2px 0px #FF007F;
+}
+
+header p {
+color: #94A3B8;
+font-size: 14px;
+}
+
+header h2 {
+color: #E2E8F0;
+}
+
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.titulo-pagina {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 1.4rem;
+    text-align: center;
+    color: #ffffff;
+    margin-bottom: 40px;
+    letter-spacing: 2px;
+}
+
+/* Caixa com Borda Neon Azul (Substitui a imagem cortada por CSS puro e responsivo) */
+.caixa-neon {
+    background-color: #05070a;
+    border: 2px solid #2b8cff;
+    border-radius: 16px;
+    padding: 35px;
+    margin-bottom: 30px;
+    /* Brilho interno e externo igual ao da sua captura */
+    box-shadow: 
+        0 0 15px rgba(43, 140, 255, 0.7),
+        inset 0 0 15px rgba(43, 140, 255, 0.4);
+}
+
+.caixa-neon h3, .caixa-neon h4 {
+    font-family: 'Press Start 2P', cursive;
+    color: #00f3ff;
+    margin-bottom: 20px;
+    font-size: 1rem;
+}
+
+.caixa-neon p {
+    font-size: 1.2rem;
+    color: #d1d5db;
+    margin-bottom: 15px;
+}
+
+.caixa-neon p:last-child {
+    margin-bottom: 0;
+}
+
+/* Grade de 3 colunas para Missão, Visão e Valores */
+.grid-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.card {
+    margin-bottom: 0;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #00f3ff;
+    box-shadow: 
+        0 0 22px rgba(0, 243, 255, 0.9),
+        inset 0 0 15px rgba(0, 243, 255, 0.5);
+}
+
+/* Botão Neon */
+.cta-area {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.btn-neon {
+    display: inline-block;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.85rem;
+    color: #00f3ff;
+    background-color: #05070a;
+    border: 2px solid #00f3ff;
+    padding: 18px 32px;
+    border-radius: 10px;
+    text-decoration: none;
+    box-shadow: 0 0 12px rgba(0, 243, 255, 0.5);
+    transition: 0.3s;
+}
+
+.btn-neon:hover {
+    background-color: #00f3ff;
+    color: #05070a;
+    box-shadow: 0 0 25px rgba(0, 243, 255, 1);
+}
+
+/* Rodapé */
+footer {
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid #1e293b;
+    color: #64748b;
+    font-size: 1rem;
+    margin-top: 40px;
+}
+
+/* Responsividade para celular */
+@media (max-width: 768px) {
+    .topo {
+        padding: 20px;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .menu a {
+        margin: 0 10px;
+        font-size: 0.65rem;
+    }
+
+    .logo-area h1 {
+        font-size: 1.1rem;
+    }
+}
