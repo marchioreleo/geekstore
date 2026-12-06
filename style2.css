@@ -4,11 +4,17 @@
   box-sizing: border-box; 
 } 
 
+
+@font-face {
+    font-family: 'Pixeled';
+    src: url(Pixeled.ttf) format('Truetype');
+
+}
+
 body { 
   font-family: 'Pixeled', monospace; 
   background-color: #0B0E17; 
   color: #E2E8F0; 
-  min-height: 100vh; 
   display: flex; 
   flex-direction: column; 
 } 
@@ -20,7 +26,8 @@ header {
   border-bottom: 4px solid #00F5D4; 
   box-shadow: 0 4px 20px rgba(0, 245, 212, 0.25); 
   display: flex; 
-  flex-direction: column; 
+  gap: 400px;
+  flex-direction: row; 
   justify-content: center; 
 }
 
@@ -70,7 +77,8 @@ header h2 {
 } 
 
 button { 
-  border: 2px solid #FF007F; 
+ width: 90px;
+    height: 50px;
   border-radius: 8px; 
   padding: 12px 24px; 
   background: #FF007F;
@@ -83,9 +91,10 @@ button {
 } 
 
 button:hover { 
-  background: #D9006C; 
+   color: black;
+  background: #5fdfff; 
   transform: translateY(-2px); 
-  box-shadow: 0 0 20px rgba(255, 0, 127, 0.7);
+  box-shadow: 0 0 20px rgba(61, 200, 255, 0.7);
 } 
 
 .listar-discos { 
