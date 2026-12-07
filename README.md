@@ -24,20 +24,13 @@ Nós pensamos em **Pixels à Venda** porque cada jogo é uma coleção de pixels
 
 Jovens e adultos de 16 a 35 anos que gostam de jogar ou que se interessam pela estética retrô: gamers casuais, colecionadores de jogos digitais e pessoas que valorizam um visual diferente das lojas genéricas. 
 
-## Logotipo
-
-
 ## Paleta de cores
 
-| Cor | Código | Uso |
+| Cor | Código | 
 |---|---|---|
-| Ciano neon | `#00E5FF` | Títulos, bordas de destaque, foco dos campos |
-| Rosa neon | `#FF2E88` | Botões principais, preço, item ativo |
-| Fundo escuro | `#0B0B14` | Fundo geral da página |
-| Cinza-azulado | `#2F4F4F` | Bordas de inputs e cards |
-| Texto claro | `#E6E6F0` | Textos em geral |
-| Texto secundário | `#B8B8C8` | Subtítulos e descrições |
-
-
-- **Cards de produto** com capa em destaque, informações organizadas e botões de ação no rodapé do card.
-- **Hover com elevação**: botões sobem 2px e o brilho aumenta, dando resposta tátil ao mouse.
+| Ciano neon | `#00E5FF` |
+| Rosa neon | `#FF2E88` | 
+| Fundo escuro | `#0B0B14` |
+| Cinza-azulado | `#2F4F4F` |
+| Texto claro | `#E6E6F0` | 
+| Texto secundário | `#B8B8C8` 
