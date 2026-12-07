@@ -8,9 +8,9 @@ Nosso grupo foi contratado para criar uma aplicação web que possibilite a apre
 A empresa deseja uma aplicação com identidade visual própria, interface responsiva e integração com um banco de dados.
 
 ## Participantes: 
-- Eloisa
-- Leonardo
-- Maria Eduarda
+- Eloisa - html e css(menu, logotipo e cores)
+- Leonardo - Backend (script e server.js)
+- Maria Eduarda - html, css e banco de dados (sobre nós, contato, pagina inicial e schema)
 
 ## Identidade visual:
 
