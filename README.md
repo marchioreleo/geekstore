@@ -14,6 +14,8 @@ A empresa deseja uma aplicação com identidade visual própria, interface respo
 
 ## Identidade visual:
 
+![identidade](./identidade)
+
 ## Nome e conceito
 
 Nós pensamos em **Pixels à Venda** porque cada jogo é uma coleção de pixels. O nome lembra o universo retrô dos arcades e a proposta da loja: um catálogo digital de games, com entrega imediata da chave de ativação. O "à venda" dá um tom direto e comercial, enquanto "pixels" lembra dos jogos.
