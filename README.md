@@ -27,7 +27,7 @@ Jovens e adultos de 16 a 35 anos que gostam de jogar ou que se interessam pela e
 ## Paleta de cores
 
 | Cor | Código | 
-|---|---|---|
+|---|---|
 | Ciano neon | `#00E5FF` |
 | Rosa neon | `#FF2E88` | 
 | Fundo escuro | `#0B0B14` |
