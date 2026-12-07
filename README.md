@@ -14,7 +14,7 @@ A empresa deseja uma aplicação com identidade visual própria, interface respo
 
 ## Identidade visual:
 
-![identidade](./identidade)
+![identidade](./identidade.png)
 
 ## Nome e conceito
 
