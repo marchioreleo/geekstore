@@ -34,3 +34,17 @@ Jovens e adultos de 16 a 35 anos que gostam de jogar ou que se interessam pela e
 | Cinza-azulado | `#2F4F4F` |
 | Texto claro | `#E6E6F0` | 
 | Texto secundário | `#B8B8C8` 
+
+### HTML:
+- ![menu](./menu.html)
+- ![sobre](./sobre.html)
+- ![contato](./contato.html)
+
+### CSS:
+- ![menu](menu.css)
+- ![sobre](sobre.css)
+- ![contato](contato.css)
+
+### Backend:
+- ![server](./server.js)
+- ![script](./script.js)
