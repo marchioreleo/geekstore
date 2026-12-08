@@ -3,8 +3,8 @@ const API_URL = "http://localhost:3000"
 const btnCadastrar = document.getElementById("btnCadastrar")
 const btnCancelar = document.getElementById("btnCancelar")
 const modal = document.getElementById("modalCadastro")
-const form = document.getElementById("formDisco")
-const lista = document.getElementById("listarDiscos")
+const form = document.getElementById("formGame")
+const lista = document.getElementById("listarJogos")
 const mensagemVazia = document.getElementById("mensagemVazia")
 
 let idEditando = null
@@ -14,9 +14,11 @@ btnCadastrar.addEventListener("click", () => {
     form.reset()
     modal.showModal()
 })
+
 btnCancelar.addEventListener("click", () => {
     modal.close()
 })
+
 modal.addEventListener("close", () => {
     idEditando = null
     form.reset()
@@ -26,32 +28,29 @@ async function carregarProdutos() {
     try {
         const resposta = await fetch(API_URL + '/listar')
         if (!resposta.ok) {
-            throw new Error("Falha ao buscar discos")
+            throw new Error("Falha ao buscar jogos")
         }
-        const discos = await resposta.json()
-
+        const produtos = await resposta.json()
         lista.innerHTML = ""
 
-        if (discos.length === 0) {
+        if (produtos.length === 0) {
             mensagemVazia.hidden = false
             return
         }
 
         mensagemVazia.hidden = true
-
-        discos.forEach(disco => {
-            criarCard(disco)
+        produtos.forEach(jogo => {
+            criarCard(jogo)
         })
     } catch (erro) {
-        console.error("Erro ao carregar produtos: ", erro)
+        console.error("Erro ao carregar jogos: ", erro)
         alert("Não foi possível conectar ao servidor")
     }
 }
 
-
-
 form.addEventListener("submit", async (evento) => {
     evento.preventDefault()
+
     if (idEditando !== null) {
         await atualizarProduto(idEditando)
     } else {
@@ -59,33 +58,41 @@ form.addEventListener("submit", async (evento) => {
     }
 })
 
-async function cadastrarProduto() {
-    const novoDisco = {
-        nome: document.getElementById("nome").value.trim(),
+function obterDadosFormulario() {
+    const condicaoSelecionada = document.querySelector('input[name="condicao"]:checked')
+
+    return {
+        nome: document.getElementById("titulo").value.trim(),
         categoria: document.getElementById("categoria").value.trim(),
         descricao: document.getElementById("descricao").value.trim(),
         marca: document.getElementById("marca").value.trim(),
         preco: Number(document.getElementById("preco").value),
         quantidade: Number(document.getElementById("quantidade").value),
-        imagem_url: document.getElementById("imagem_url").value.trim(),
-        data_lancamento: document.getElementById("data_lancamento").value.trim(),
-        condicao: document.getElementById("condicao").value.trim(),
-        destaque: document.getElementById("destaque").checked
+        imagem_url: document.getElementById("imagem").value.trim(),
+        data_lancamento: document.getElementById("data").value.trim(),
+        condicao: condicaoSelecionada ? condicaoSelecionada.value : "",
+        destaque: false
     }
+}
+
+async function cadastrarProduto() {
+    const novoJogo = obterDadosFormulario()
+
     try {
         const resposta = await fetch(API_URL + '/cadastrar', {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify(novoDisco)
+            body: JSON.stringify(novoJogo)
         })
+
         if (resposta.ok) {
             form.reset()
             modal.close()
-            carregarProtudos()
+            carregarProdutos()
         } else {
-            alert("Erro ao salvar produtos. Verifique DB")
+            alert("Erro ao salvar jogo. Verifique o banco de dados.")
         }
     } catch (erro) {
         console.error("Erro na requisição: ", erro)
@@ -94,31 +101,22 @@ async function cadastrarProduto() {
 }
 
 async function atualizarProduto(id) {
-    const produtoAtualizado = {
-        nome: document.getElementById("nome").value.trim(),
-        categoria: document.getElementById("categoria").value.trim(),
-        descricao: document.getElementById("descricao").value.trim(),
-        marca: document.getElementById("marca").value.trim(),
-        preco: Number(document.getElementById("preco").value),
-        quantidade: Number(document.getElementById("quantidade").value),
-        imagem_url: document.getElementById("imagem_url").value.trim(),
-        data_lancamento: document.getElementById("data_lancamento").value.trim(),
-        condicao: document.getElementById("condicao").value.trim(),
-        destaque: document.getElementById("destaque").checked
-    }
+    const jogoAtualizado = obterDadosFormulario()
+
     try {
         const resposta = await fetch(API_URL + `/atualizar/${id}`, {
             method: "PUT",
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify(produtoAtualizado)
+            body: JSON.stringify(jogoAtualizado)
         })
+
         if (resposta.ok) {
             modal.close()
             carregarProdutos()
         } else {
-            alert("Erro ao atualizar produto. Verifique DB")
+            alert("Erro ao atualizar jogo. Verifique o banco de dados.")
         }
     } catch (erro) {
         console.error("Erro na requisição: ", erro)
@@ -131,10 +129,11 @@ async function deletarProduto(id) {
         const resposta = await fetch(API_URL + `/deletar/${id}`, {
             method: "DELETE"
         })
+
         if (resposta.ok) {
             carregarProdutos()
         } else {
-            alert("Erro ao excluir produto.")
+            alert("Erro ao excluir jogo.")
         }
     } catch (erro) {
         console.error("Erro na requisição: ", erro)
@@ -143,39 +142,64 @@ async function deletarProduto(id) {
 }
 
 function criarCard(produto) {
-    const { id, nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao, destaque, data_cadastro } = produto
+    const {
+        id,
+        nome,
+        categoria,
+        descricao,
+        marca,
+        preco,
+        quantidade,
+        imagem_url,
+        data_lancamento,
+        condicao,
+        data_cadastro
+    } = produto
 
     const card = document.createElement("article")
     card.classList.add("card-disco")
+
     const capa = document.createElement("div")
     capa.classList.add("capa")
     const imagemCapa = document.createElement("img")
     imagemCapa.src = imagem_url
+    imagemCapa.alt = nome
     capa.appendChild(imagemCapa)
+
     const info = document.createElement("div")
     info.classList.add("info-disco")
+
     const titulo = document.createElement("h3")
     titulo.textContent = nome
     titulo.classList.add("titulo")
+
     const nomeCategoria = document.createElement("p")
     nomeCategoria.textContent = "Categoria: " + categoria
+
     const nomeMarca = document.createElement("p")
     nomeMarca.textContent = "Marca: " + marca
+
     const valor = document.createElement("strong")
-    valor.textContent = preco.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })
+    valor.textContent = Number(preco).toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+    })
     valor.classList.add("valor")
+
     const descricaoProduto = document.createElement("p")
-    descricaoDisco.textContent = "Descrição: " + descricao
+    descricaoProduto.textContent = "Descrição: " + descricao
+
     const dataLancamento = document.createElement("p")
-    dataLancamento.textContent = "Data de Lançamento: " + data_lancamento
+    dataLancamento.textContent = "Data de Lançamento: " + String(data_lancamento).slice(0, 10)
+
     const condicaoProduto = document.createElement("p")
-    condicaoDisco.textContent = "Condição: " + condicao
-    const destaqueProduto = document.createElement("p")
-    destaqueDisco.textContent = "Destaque: " + (destaque ? "Sim" : "Não")
+    condicaoProduto.textContent = "Condição: " + condicao
+
     const quantidadeProduto = document.createElement("p")
-    quantidadeDisco.textContent = "Quantidade disponível: " + quantidade
+    quantidadeProduto.textContent = "Quantidade disponível: " + quantidade
+
     const datacadastro = document.createElement("p")
-    datacadastro.textContent = "Data de Cadastro: " + data_cadastro
+    datacadastro.textContent = "Data de Cadastro: " + (data_cadastro ? String(data_cadastro).slice(0, 10) : "")
 
     const acoesCard = document.createElement("div")
     acoesCard.classList.add("acoes-card")
@@ -186,16 +210,20 @@ function criarCard(produto) {
     btnEditar.textContent = "Editar"
     btnEditar.addEventListener("click", () => {
         idEditando = id
-        document.getElementById("nome").value = nome
+        document.getElementById("titulo").value = nome
         document.getElementById("categoria").value = categoria
         document.getElementById("marca").value = marca
-        document.getElementById("imagem_url").value = imagem_url
+        document.getElementById("imagem").value = imagem_url
         document.getElementById("preco").value = preco
         document.getElementById("quantidade").value = quantidade
         document.getElementById("descricao").value = descricao
-        document.getElementById("data_lancamento").value = String(data_lancamento).slice(0, 10)
-        document.getElementById("condicao").value = condicao
-        document.getElementById("destaque").checked = destaque
+        document.getElementById("data").value = String(data_lancamento).slice(0, 10)
+
+        const radioCondicao = document.querySelector(`input[name="condicao"][value="${condicao}"]`)
+        if (radioCondicao) {
+            radioCondicao.checked = true
+        }
+
         modal.showModal()
     })
 
@@ -203,11 +231,22 @@ function criarCard(produto) {
     btnExcluir.type = "button"
     btnExcluir.classList.add("btn-excluir")
     btnExcluir.textContent = "Excluir"
-    btnExcluir.addEventListener("click", () => deletarDisco(id))
+    btnExcluir.addEventListener("click", () => deletarProduto(id))
 
     acoesCard.append(btnEditar, btnExcluir)
-    info.append(titulo, nomeCategoria, nomeMarca, descricaoProduto, dataLancamento, condicaoProduto, destaqueProduto, quantidadeProduto, datacadastro, valor)
+    info.append(
+        titulo,
+        nomeCategoria,
+        nomeMarca,
+        descricaoProduto,
+        dataLancamento,
+        condicaoProduto,
+        quantidadeProduto,
+        datacadastro,
+        valor
+    )
     card.append(capa, info, acoesCard)
     lista.append(card)
 }
-carregarDiscos()
+
+carregarProdutos()
