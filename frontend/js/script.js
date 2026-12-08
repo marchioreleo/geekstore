@@ -1,81 +1,77 @@
 const API_URL = "http://localhost:3000"
 
-const btnCadastrar = document.getElementById('btnCadastrar')
-const btnCancelar = document.getElementById('btnCancelar')
-const modal = document.getElementById('modalCadastro')
-const form = document.getElementById('formDisco')
-const lista = document.getElementById('listarDiscos')
-const mensagemVazia = document.getElementById('mensagemVazia')
+const btnCadastrar = document.getElementById("btnCadastrar")
+const btnCancelar = document.getElementById("btnCancelar")
+const modal = document.getElementById("modalCadastro")
+const form = document.getElementById("formDisco")
+const lista = document.getElementById("listarDiscos")
+const mensagemVazia = document.getElementById("mensagemVazia")
 
 let idEditando = null
 
-btnCadastrar.addEventListener('click', () => {
+btnCadastrar.addEventListener("click", () => {
+    idEditando = null
+    form.reset()
     modal.showModal()
 })
-
-btnCancelar.addEventListener('click', () => {
+btnCancelar.addEventListener("click", () => {
     modal.close()
 })
-
 modal.addEventListener("close", () => {
     idEditando = null
     form.reset()
 })
 
-async function carregarDiscos() {
+async function carregarProdutos() {
     try {
-        const resposta = await fetch(`${API_URL}/listar`)
+        const resposta = await fetch(API_URL + '/listar')
+        if (!resposta.ok) {
+            throw new Error("Falha ao buscar discos")
+        }
         const discos = await resposta.json()
 
         lista.innerHTML = ""
 
         if (discos.length === 0) {
             mensagemVazia.hidden = false
-            lista.appendChild(mensagemVazia)
             return
         }
 
         mensagemVazia.hidden = true
 
         discos.forEach(disco => {
-            criarCard(
-                disco.album,
-                disco.artista,
-                disco.genero,
-                disco.imagem_url,
-                disco.preco,
-                disco.id
-            )
+            criarCard(disco)
         })
-
     } catch (erro) {
-        console.error("Erro ao carregar discos:", erro)
+        console.error("Erro ao carregar produtos: ", erro)
         alert("Não foi possível conectar ao servidor")
     }
 }
 
-// Cadastrar ou atualizar disco
-form.addEventListener('submit', async (evento) => {
-    evento.preventDefault()
 
-    if (idEditando) {
-        await atualizarDisco(idEditando)
+
+form.addEventListener("submit", async (evento) => {
+    evento.preventDefault()
+    if (idEditando !== null) {
+        await atualizarProduto(idEditando)
     } else {
-        await cadastrarDisco()
+        await cadastrarProduto()
     }
 })
 
-// Cadastrar novo disco (POST)
-async function cadastrarDisco() {
-
+async function cadastrarProduto() {
     const novoDisco = {
-        album: document.getElementById('album').value.trim(),
-        artista: document.getElementById('artista').value.trim(),
-        genero: document.getElementById('genero').value.trim(),
-        imagem: document.getElementById('imagem').value.trim(),
-        preco: Number(document.getElementById('preco').value)
+        nome: document.getElementById("nome").value.trim(),
+        categoria: document.getElementById("categoria").value.trim(),
+        descricao: document.getElementById("descricao").value.trim(),
+        marca: document.getElementById("marca").value.trim(),
+        preco: Number(document.getElementById("preco").value),
+        quantidade: Number(document.getElementById("quantidade").value),
+        imagem_url: document.getElementById("imagem_url").value.trim(),
+        data_lancamento: document.getElementById("data_lancamento").value.trim(),
+        condicao: document.getElementById("condicao").value.trim(),
+        destaque: document.getElementById("destaque").checked
     }
-
     try {
         const resposta = await fetch(API_URL + '/cadastrar', {
             method: "POST",
@@ -84,160 +80,134 @@ async function cadastrarDisco() {
             },
             body: JSON.stringify(novoDisco)
         })
-
         if (resposta.ok) {
             form.reset()
             modal.close()
-            carregarDiscos()
+            carregarProtudos()
         } else {
-            alert("Erro ao salvar disco. Verificar database")
+            alert("Erro ao salvar produtos. Verifique DB")
         }
-
     } catch (erro) {
-        console.error("Erro na requisição:", erro)
+        console.error("Erro na requisição: ", erro)
         alert("Erro de conexão com o servidor")
     }
 }
 
-// Atualizar disco (PUT)
-async function atualizarDisco(id) {
-
-    const discoAtualizado = {
-        album: document.getElementById('album').value.trim(),
-        artista: document.getElementById('artista').value.trim(),
-        genero: document.getElementById('genero').value.trim(),
-        imagem: document.getElementById('imagem').value.trim(),
-        preco: Number(document.getElementById('preco').value)
+async function atualizarProduto(id) {
+    const produtoAtualizado = {
+        nome: document.getElementById("nome").value.trim(),
+        categoria: document.getElementById("categoria").value.trim(),
+        descricao: document.getElementById("descricao").value.trim(),
+        marca: document.getElementById("marca").value.trim(),
+        preco: Number(document.getElementById("preco").value),
+        quantidade: Number(document.getElementById("quantidade").value),
+        imagem_url: document.getElementById("imagem_url").value.trim(),
+        data_lancamento: document.getElementById("data_lancamento").value.trim(),
+        condicao: document.getElementById("condicao").value.trim(),
+        destaque: document.getElementById("destaque").checked
     }
-
-    console.log("Enviando atualização do disco ID:", id)
-    console.log("Dados enviados:", discoAtualizado)
-
     try {
-        const resposta = await fetch(API_URL + '/atualizar/' + id, {
+        const resposta = await fetch(API_URL + `/atualizar/${id}`, {
             method: "PUT",
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify(discoAtualizado)
+            body: JSON.stringify(produtoAtualizado)
         })
-
         if (resposta.ok) {
-            console.log("Disco atualizado com sucesso!")
             modal.close()
-            carregarDiscos()
+            carregarProdutos()
         } else {
-            const mensagem = await resposta.text()
-            console.error("Erro ao atualizar:", mensagem)
-            alert("Erro ao atualizar o disco: " + mensagem)
+            alert("Erro ao atualizar produto. Verifique DB")
         }
-
     } catch (erro) {
-        console.error("Erro na requisição:", erro)
+        console.error("Erro na requisição: ", erro)
         alert("Erro de conexão com o servidor")
     }
 }
 
-// Deletar disco (DELETE)
-async function deletarDisco(id) {
-
-    console.log("Enviando exclusão do disco ID:", id)
-
+async function deletarProduto(id) {
     try {
-        const resposta = await fetch(API_URL + "/deletar/" + id, {
+        const resposta = await fetch(API_URL + `/deletar/${id}`, {
             method: "DELETE"
         })
-
         if (resposta.ok) {
-            console.log("Disco deletado com sucesso!")
-            carregarDiscos()
+            carregarProdutos()
         } else {
-            const mensagem = await resposta.text()
-            console.error("Erro ao deletar:", mensagem)
-            alert("Erro ao deletar disco: " + mensagem)
+            alert("Erro ao excluir produto.")
         }
-
     } catch (erro) {
-        console.error("Erro na requisição:", erro)
+        console.error("Erro na requisição: ", erro)
         alert("Erro de conexão com o servidor")
     }
 }
 
-// Criar card
-function criarCard(album, artista, genero, imagem, preco, id) {
+function criarCard(produto) {
+    const { id, nome, categoria, descricao, marca, preco, quantidade, imagem_url, data_lancamento, condicao, destaque, data_cadastro } = produto
 
-    const card = document.createElement('article')
-    card.classList.add('card-disco')
-
-    const capa = document.createElement('div')
-    capa.classList.add('capa')
-
-    const imagemCapa = document.createElement('img')
-    imagemCapa.src = imagem
+    const card = document.createElement("article")
+    card.classList.add("card-disco")
+    const capa = document.createElement("div")
+    capa.classList.add("capa")
+    const imagemCapa = document.createElement("img")
+    imagemCapa.src = imagem_url
     capa.appendChild(imagemCapa)
+    const info = document.createElement("div")
+    info.classList.add("info-disco")
+    const titulo = document.createElement("h3")
+    titulo.textContent = nome
+    titulo.classList.add("titulo")
+    const nomeCategoria = document.createElement("p")
+    nomeCategoria.textContent = "Categoria: " + categoria
+    const nomeMarca = document.createElement("p")
+    nomeMarca.textContent = "Marca: " + marca
+    const valor = document.createElement("strong")
+    valor.textContent = preco.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })
+    valor.classList.add("valor")
+    const descricaoProduto = document.createElement("p")
+    descricaoDisco.textContent = "Descrição: " + descricao
+    const dataLancamento = document.createElement("p")
+    dataLancamento.textContent = "Data de Lançamento: " + data_lancamento
+    const condicaoProduto = document.createElement("p")
+    condicaoDisco.textContent = "Condição: " + condicao
+    const destaqueProduto = document.createElement("p")
+    destaqueDisco.textContent = "Destaque: " + (destaque ? "Sim" : "Não")
+    const quantidadeProduto = document.createElement("p")
+    quantidadeDisco.textContent = "Quantidade disponível: " + quantidade
+    const datacadastro = document.createElement("p")
+    datacadastro.textContent = "Data de Cadastro: " + data_cadastro
 
-    const info = document.createElement('div')
-    info.classList.add('info-disco')
+    const acoesCard = document.createElement("div")
+    acoesCard.classList.add("acoes-card")
 
-    const titulo = document.createElement('h3')
-    titulo.textContent = album
-
-    const nomeArtista = document.createElement('p')
-    nomeArtista.textContent = 'Artista: ' + artista
-
-    const nomeGenero = document.createElement('p')
-    nomeGenero.textContent = 'Gênero: ' + genero
-
-    const valor = document.createElement('strong')
-    valor.classList.add('preco')
-    valor.textContent = preco.toLocaleString('pt-BR', {
-        style: 'currency',
-        currency: 'BRL'
-    })
-
-    const acoesCard = document.createElement('div')
-    acoesCard.classList.add('acoes-card')
-
-    // Botão editar
-    const btnEditar = document.createElement('button')
-    btnEditar.type = 'button'
-    btnEditar.classList.add('btn-editar')
+    const btnEditar = document.createElement("button")
+    btnEditar.type = "button"
+    btnEditar.classList.add("btn-editar")
     btnEditar.textContent = "Editar"
-
     btnEditar.addEventListener("click", () => {
-
-        console.log("Botão EDITAR clicado! ID:", id)
-
         idEditando = id
-
-        document.getElementById("album").value = album
-        document.getElementById("artista").value = artista
-        document.getElementById("genero").value = genero
-        document.getElementById("imagem").value = imagem
+        document.getElementById("nome").value = nome
+        document.getElementById("categoria").value = categoria
+        document.getElementById("marca").value = marca
+        document.getElementById("imagem_url").value = imagem_url
         document.getElementById("preco").value = preco
-
+        document.getElementById("quantidade").value = quantidade
+        document.getElementById("descricao").value = descricao
+        document.getElementById("data_lancamento").value = String(data_lancamento).slice(0, 10)
+        document.getElementById("condicao").value = condicao
+        document.getElementById("destaque").checked = destaque
         modal.showModal()
     })
 
-    // Botão excluir
     const btnExcluir = document.createElement("button")
     btnExcluir.type = "button"
     btnExcluir.classList.add("btn-excluir")
     btnExcluir.textContent = "Excluir"
-
-    btnExcluir.addEventListener("click", () => {
-        console.log("Botão EXCLUIR clicado! ID:", id)
-        deletarDisco(id)
-    })
+    btnExcluir.addEventListener("click", () => deletarDisco(id))
 
     acoesCard.append(btnEditar, btnExcluir)
-
-    info.append(titulo, nomeArtista, nomeGenero, valor, acoesCard)
-
-    card.append(capa, info)
-
+    info.append(titulo, nomeCategoria, nomeMarca, descricaoProduto, dataLancamento, condicaoProduto, destaqueProduto, quantidadeProduto, datacadastro, valor)
+    card.append(capa, info, acoesCard)
     lista.append(card)
 }
-
-// Carregar discos ao abrir a página
 carregarDiscos()

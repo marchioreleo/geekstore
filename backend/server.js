@@ -23,7 +23,7 @@ const mostrarProdutos = (req, res) => {
 
     db.query(sql, (erro, resultados) => {
         if (erro) {
-            return res.status(500).send("Erro ao consultar o BD")
+            return res.status(500).send("Erro ao mostrar produtos")
         }
 
         res.send(resultados)
@@ -62,13 +62,12 @@ const atualizarProduto = (req, res) => {
         db.query(sql, valores, (erro, resultado) => {
             if (erro) {
                 return res.status(500).send("Erro ao atualizar produto")
-            }
 
-            if (resultado.affectedRows === 0) {
-                return res.status(404).send("Produto não encontrado")
-            }
+            } else {
 
-            res.send("Produto atualizado com sucesso")
+                res.send("Produto atualizado com sucesso")
+
+            }
         })
     } else {
         res.status(400).send("Erro: Preencha todos os campos")
@@ -83,13 +82,11 @@ const deletarProduto = (req, res) => {
     db.query(sql, [id], (erro, resultado) => {
         if (erro) {
             return res.status(500).send("Erro ao deletar produto")
-        }
+        } else {
 
-        if (resultado.affectedRows === 0) {
-            return res.status(404).send("Produto não encontrado")
+            res.send("Produto deletado com sucesso")
+            
         }
-
-        res.send("Produto deletado com sucesso")
     })
 }
 
@@ -108,5 +105,5 @@ app.put("/atualizar/:id", atualizarProduto)
 app.delete("/deletar/:id", deletarProduto)
 
 app.listen(porta, () => {
-    console.log(`Servidor rodando (alegria) porta ${porta}`)
+    console.log(`Servidor rodando (alegria) porta http://localhost:${porta}`)
 })

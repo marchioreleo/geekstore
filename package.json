@@ -1,0 +1,25 @@
+{
+  "name": "geekstore",
+  "version": "1.0.0",
+  "description": "Desenvolver uma aplicação web completa que permita cadastrar, consultar, editar e excluir produtos, utilizando os conhecimentos adquiridos durante as aulas.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "node --watch backend/server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/marchioreleo/geekstore.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/marchioreleo/geekstore/issues"
+  },
+  "homepage": "https://github.com/marchioreleo/geekstore#readme",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
