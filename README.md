@@ -51,6 +51,6 @@ Jovens e adultos de 16 a 35 anos que gostam de jogar ou que se interessam pela e
 
 # Prints:
 
-![foto](./foto.png)
-![foto](./foto2.png)
-![foto](./foto3.png)
+![foto](./documentacao/foto.png)
+![foto](./documentacao/foto2.png)
+![foto](./documentacao/foto3.png)
