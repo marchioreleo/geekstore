@@ -36,18 +36,18 @@ Jovens e adultos de 16 a 35 anos que gostam de jogar ou que se interessam pela e
 | Texto secundário | `#B8B8C8` 
 
 ### HTML:
-- [menu](./frontend/menu.html)
-- [sobre](./frontend/sobre.html)
-- [contato](./frontend/contato.html)
+- [menu](./frontend/html/menu.html)
+- [sobre](./frontend/htm/lsobre.html)
+- [contato](./frontend/html/contato.html)
 
 ### CSS:
-- [menu](./frontend/menu.css)
-- [sobre](./frontend/sobre.css)
-- [contato](.frontend/contato.css)
+- [menu](./frontend/css/menu.css)
+- [sobre](./frontend/css/sobre.css)
+- [contato](.frontend/css/contato.css)
 
 ### Backend:
-- [server](./server.js)
-- [script](./script.js)
+- [server](./backend/server.js)
+- [script](./frontend/js/script.js)
 
 # Prints:
 
